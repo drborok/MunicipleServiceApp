@@ -1,0 +1,25 @@
+﻿@model MunicipalServicesApp.Models.Issue
+
+<h2>Report an Issue</h2>
+
+<form method="post">
+    <label>Reporter Name</label>
+    <input name="ReporterName" value="@Model?.ReporterName" /><br />
+
+    <label>Location</label>
+    <input name="Location" value="@Model?.Location" /><br />
+
+    <label>Category</label>
+    <select name="Category">
+        <option>Sanitation</option>
+        <option>Water</option>
+        <option>Electricity</option>
+        <option>Roads</option>
+        <option>Other</option>
+    </select><br />
+
+    <label>Description</label>
+    <textarea name="Description">@Model?.Description</textarea><br />
+
+    <button type="submit">Submit</button>
+</form>

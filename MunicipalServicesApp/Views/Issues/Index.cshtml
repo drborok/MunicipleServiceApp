@@ -1,0 +1,38 @@
+﻿@model IEnumerable<MunicipalServicesApp.Models.Issue>
+
+<h2>Submitted Issues</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="success">@TempData["Success"]</div>
+}
+@if (TempData["Badges"] != null)
+{
+    <div class="badge-awarded">New badge(s): @TempData["Badges"]</div>
+}
+
+<table>
+    <thead>
+        <tr>
+            <th>Category</th>
+            <th>Location</th>
+            <th>Description</th>
+            <th>Points</th>
+            <th>Submitted</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var issue in Model)
+        {
+            <tr>
+                <td>@issue.Category</td>
+                <td>@issue.Location</td>
+                <td>@issue.Description</td>
+                <td>@issue.PointsAwarded</td>
+                <td>@issue.SubmittedAt.ToLocalTime().ToString("g")</td>
+                <td>@(issue.Resolved ? "Resolved" : "Open")</td>
+            </tr>
+        }
+    </tbody>
+</table>

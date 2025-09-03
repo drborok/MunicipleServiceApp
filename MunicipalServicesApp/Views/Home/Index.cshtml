@@ -1,8 +1,22 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    var user = ViewBag.User as MunicipalServicesApp.Models.User;
+    var totalPoints = ViewBag.TotalPoints as int? ?? 0;
+    var nextThreshold = ViewBag.NextThreshold as int? ?? 0;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<h2>Welcome, @user.Name</h2>
+
+<p>Total points: <strong>@totalPoints</strong></p>
+
+@if (nextThreshold > totalPoints)
+{
+    var progress = (double)totalPoints / nextThreshold * 100;
+    <div class="progress-wrap">
+        <div class="progress" style="width:@progress%"></div>
+    </div>
+    <p>@(nextThreshold - totalPoints) points to next badge (target: @nextThreshold)</p>
+}
+else
+{
+    <p>You have achieved all current badges!</p>
+}

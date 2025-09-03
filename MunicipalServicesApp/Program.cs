@@ -12,6 +12,7 @@ namespace MunicipalServicesApp
 
             builder.Services.AddSingleton<IssueLinkedList>();
             builder.Services.AddSingleton<GamificationService>();
+            builder.Services.AddSingleton<UserService>();
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
