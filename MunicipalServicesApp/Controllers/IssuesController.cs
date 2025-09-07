@@ -27,14 +27,33 @@ namespace MunicipalServicesApp.Controllers
         public IActionResult Create() => View();
 
         [HttpPost]
-        public IActionResult Create(Issue model)
+        public IActionResult Create(Issue model, IFormFile? mediaFile)
         {
             if (string.IsNullOrWhiteSpace(model.Location) || string.IsNullOrWhiteSpace(model.Description) || string.IsNullOrWhiteSpace(model.Category))
             {
-                ModelState.AddModelError("", "All fields are required.");
+                TempData["Error"] = "All fields are required.";
                 return View(model);
             }
 
+            // Save file if uploaded
+            if (mediaFile != null && mediaFile.Length > 0)
+            {
+                var uploadsPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads");
+                if (!Directory.Exists(uploadsPath))
+                    Directory.CreateDirectory(uploadsPath);
+
+                var fileName = $"{Guid.NewGuid()}_{mediaFile.FileName}";
+                var filePath = Path.Combine(uploadsPath, fileName);
+
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    mediaFile.CopyTo(stream);
+                }
+
+                model.MediaPath = "/uploads/" + fileName;
+            }
+
+            // Gamification
             int points = _game.AwardPointsForIssue(model);
             var user = _userService.CurrentUser;
             user.TotalPoints += points;

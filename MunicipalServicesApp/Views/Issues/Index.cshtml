@@ -1,38 +1,64 @@
 ﻿@model IEnumerable<MunicipalServicesApp.Models.Issue>
 
-<h2>Submitted Issues</h2>
+<div class="card shadow p-4">
+    <h2 class="mb-4 text-primary">📋 Submitted Issues</h2>
 
-@if (TempData["Success"] != null)
-{
-    <div class="success">@TempData["Success"]</div>
-}
-@if (TempData["Badges"] != null)
-{
-    <div class="badge-awarded">New badge(s): @TempData["Badges"]</div>
-}
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Badges"] != null)
+    {
+        <div class="alert alert-info">🏅 New badge(s): @TempData["Badges"]</div>
+    }
 
-<table>
-    <thead>
-        <tr>
-            <th>Category</th>
-            <th>Location</th>
-            <th>Description</th>
-            <th>Points</th>
-            <th>Submitted</th>
-            <th>Status</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var issue in Model)
-        {
-            <tr>
-                <td>@issue.Category</td>
-                <td>@issue.Location</td>
-                <td>@issue.Description</td>
-                <td>@issue.PointsAwarded</td>
-                <td>@issue.SubmittedAt.ToLocalTime().ToString("g")</td>
-                <td>@(issue.Resolved ? "Resolved" : "Open")</td>
-            </tr>
-        }
-    </tbody>
-</table>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-primary text-center">
+                <tr>
+                    <th>Category</th>
+                    <th>Location</th>
+                    <th>Description</th>
+                    <th>Attachment</th>
+                    <th>Points</th>
+                    <th>Submitted</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var issue in Model)
+                {
+                    <tr>
+                        <td>@issue.Category</td>
+                        <td>@issue.Location</td>
+                        <td>@issue.Description</td>
+                        <td class="text-center">
+                            @if (!string.IsNullOrEmpty(issue.MediaPath))
+                            {
+                                <a class="btn btn-sm btn-outline-primary" href="@issue.MediaPath" target="_blank">View</a>
+                            }
+                            else
+                            {
+                                <span class="text-muted">None</span>
+                            }
+                        </td>
+                        <td class="text-center">@issue.PointsAwarded</td>
+                        <td>@issue.SubmittedAt.ToLocalTime().ToString("g")</td>
+                        <td>
+                            @if (issue.Resolved)
+                            {
+                                <span class="badge bg-success">Resolved</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">Open</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <a class="btn btn-secondary mt-3" href="/">Back to Main Menu</a>
+</div>

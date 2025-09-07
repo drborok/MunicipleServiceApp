@@ -14,9 +14,12 @@
     <div class="progress-wrap">
         <div class="progress" style="width:@progress%"></div>
     </div>
-    <p>@(nextThreshold - totalPoints) points to next badge (target: @nextThreshold)</p>
+    <p class="encourage">Great job! Only @(nextThreshold - totalPoints) points to your next badge 🎉</p>
 }
 else
 {
-    <p>You have achieved all current badges!</p>
+    <p class="encourage">You have achieved all current badges! Keep reporting 💪</p>
 }
+
+<a class="btn" href="/Issues/Create">Report a new issue</a>
+<a class="btn" href="/Issues">View all issues</a>

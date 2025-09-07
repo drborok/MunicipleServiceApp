@@ -11,5 +11,7 @@
         public bool Resolved { get; set; } = false;
         public int PointsAwarded { get; set; } = 0;
 
+        
+        public string? MediaPath { get; set; }
     }
 }
