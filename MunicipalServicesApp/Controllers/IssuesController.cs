@@ -42,7 +42,14 @@ namespace MunicipalServicesApp.Controllers
                 if (!Directory.Exists(uploadsPath))
                     Directory.CreateDirectory(uploadsPath);
 
-                var fileName = $"{Guid.NewGuid()}_{mediaFile.FileName}";
+                
+                var reporterName = string.IsNullOrWhiteSpace(model.ReporterName) ? "Anonymous" : model.ReporterName;
+                reporterName = string.Concat(reporterName.Split(Path.GetInvalidFileNameChars()))
+                                     .Replace(" ", "_");
+
+                
+                var fileName = $"{reporterName}_{Guid.NewGuid()}_{Path.GetFileName(mediaFile.FileName)}";
+
                 var filePath = Path.Combine(uploadsPath, fileName);
 
                 using (var stream = new FileStream(filePath, FileMode.Create))

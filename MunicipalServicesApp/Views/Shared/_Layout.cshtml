@@ -11,6 +11,31 @@
     <!-- Custom Styles -->
     <link rel="stylesheet" href="~/css/site.css" />
 </head>
+
+<div id="toast-container">
+    @if (TempData["Success"] != null)
+    {
+        <div class="toast success-toast">@TempData["Success"]</div>
+    }
+    @if (TempData["Badges"] != null)
+    {
+        <div class="toast badge-toast">🏅 New Badge(s): @TempData["Badges"]</div>
+    }
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const toasts = document.querySelectorAll(".toast");
+        toasts.forEach(toast => {
+            toast.classList.add("show");
+            setTimeout(() => {
+                toast.classList.remove("show");
+                setTimeout(() => toast.remove(), 500);
+            }, 4000); // visible for 4s
+        });
+    });
+</script>
+
 <body class="bg-light">
 
     <header class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">

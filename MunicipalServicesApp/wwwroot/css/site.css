@@ -183,6 +183,132 @@ form textarea {
 }
 
 /* ------------------------
+   Dashboard & Cards
+-------------------------*/
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    margin-top: 25px;
+}
+
+.dashboard-title {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #004085;
+}
+
+.card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 200px;
+}
+
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0px 6px 12px rgba(0,0,0,0.12);
+    }
+
+    .card h3 {
+        margin-top: 0;
+        margin-bottom: 12px;
+        font-size: 1.25em;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 6px;
+        color: #004085;
+    }
+
+    .card p {
+        margin: 8px 0;
+        line-height: 1.5;
+    }
+
+    /* Highlighted progress card */
+    .card.highlight {
+        border-left: 6px solid #28a745;
+    }
+
+    /* Action buttons card */
+    .card.actions .btn {
+        display: block;
+        width: 100%;
+        margin-top: 8px;
+        text-align: center;
+        font-size: 1rem;
+        padding: 10px;
+    }
+
+/* Coming soon card */
+.coming-soon-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.coming-soon-card li {
+    margin: 10px 0;
+    font-size: 1rem;
+}
+
+.soon {
+    font-size: 0.85em;
+    color: #b36b00;
+    font-weight: bold;
+    margin-left: 6px;
+}
+/* ------------------------
+   Toast Notifications
+-------------------------*/
+#toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    opacity: 0;
+    transform: translateX(100%);
+    min-width: 250px;
+    max-width: 350px;
+    padding: 12px 18px;
+    border-radius: 6px;
+    color: white;
+    font-weight: 500;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+    transition: all 0.5s ease;
+}
+
+    .toast.show {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+/* Toast types */
+.success-toast {
+    background: #28a745;
+}
+
+.badge-toast {
+    background: #ffc107;
+    color: #333;
+    font-weight: bold;
+}
+
+
+
+/* ------------------------
    Misc
 -------------------------*/
 .encourage {

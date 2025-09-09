@@ -6,4 +6,17 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Content Remove="wwwroot\uploads\2a5f24c0-3175-4d15-99b0-648d9f5a2345_images.png" />
+    <Content Remove="wwwroot\uploads\3e5a61c7-86c0-4e19-b1bf-99ac9a190996_images.png" />
+    <Content Remove="wwwroot\uploads\667fe97b-0f97-4478-afe4-33a9f30dd3dc_README.md" />
+    <Content Remove="wwwroot\uploads\a9dad5ef-83c3-4410-85f8-a471df02dcc5_images.png" />
+    <Content Remove="wwwroot\uploads\Citizen001_7a3226ac-8527-4b29-b6ec-ba6e2bbe9620_ProgrammingIllustration.png" />
+    <Content Remove="wwwroot\uploads\Max_8e496292-5466-439d-a325-c6d64863d176_images.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\uploads\" />
+  </ItemGroup>
+
 </Project>

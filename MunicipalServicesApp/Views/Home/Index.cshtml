@@ -4,22 +4,46 @@
     var nextThreshold = ViewBag.NextThreshold as int? ?? 0;
 }
 
-<h2>Welcome, @user.Name</h2>
+<div class="container">
+    <h2 class="dashboard-title">Welcome back, @user.Name 👋</h2>
 
-<p>Total points: <strong>@totalPoints</strong></p>
+    <div class="dashboard">
 
-@if (nextThreshold > totalPoints)
-{
-    var progress = (double)totalPoints / nextThreshold * 100;
-    <div class="progress-wrap">
-        <div class="progress" style="width:@progress%"></div>
+        <!-- Points & Progress -->
+        <div class="card highlight">
+            <h3>Your Progress</h3>
+            <p><strong>Total Points:</strong> @totalPoints</p>
+
+            @if (nextThreshold > totalPoints)
+            {
+                var progress = (double)totalPoints / nextThreshold * 100;
+                <div class="progress-wrap">
+                    <div class="progress" style="width:@progress%"></div>
+                </div>
+                <p class="encourage">🎯 Only @(nextThreshold - totalPoints) points to your next badge!</p>
+            }
+            else
+            {
+                <p class="encourage">💪 You have achieved all current badges! Keep reporting!</p>
+            }
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card actions">
+            <h3>Quick Actions</h3>
+            <p>Submit and track service requests easily:</p>
+            <a class="btn btn-success" href="/Issues/Create">➕ Report a New Issue</a>
+            <a class="btn btn-secondary" href="/Issues">📋 View All Issues</a>
+        </div>
+
+        <!-- Upcoming Features -->
+        <div class="card coming-soon-card">
+            <h3>Upcoming Features</h3>
+            <ul>
+                <li>📅 Local Events & Announcements <span class="soon">Coming Soon</span></li>
+                <li>📊 Service Request Status <span class="soon">Coming Soon</span></li>
+            </ul>
+        </div>
+
     </div>
-    <p class="encourage">Great job! Only @(nextThreshold - totalPoints) points to your next badge 🎉</p>
-}
-else
-{
-    <p class="encourage">You have achieved all current badges! Keep reporting 💪</p>
-}
-
-<a class="btn" href="/Issues/Create">Report a new issue</a>
-<a class="btn" href="/Issues">View all issues</a>
+</div>
