@@ -1,175 +1,177 @@
-# Municipal Services App (Gamified Issue Reporting System)
+---
 
-This project is a **.NET 8.0 ASP.NET Core MVC application** that allows citizens to report municipal service issues (e.g., potholes, sanitation, water outages) with **gamification features** such as points, badges, and progress tracking.  
-It demonstrates **user engagement strategies** through reporting, media attachment, motivational progress indicators, and toast notifications.
+# 🏙️ Municipal Services App
+
+*A Gamified Issue Reporting System built with .NET 8.0 ASP.NET Core MVC*
+
+The **Municipal Services App** enables citizens to report municipal service issues (e.g., potholes, sanitation, water outages) while keeping them engaged through **gamification features** such as points, badges, and motivational progress tracking.
 
 ---
 
 ## 🚀 Features
-- Report service issues with **location, category, description, and file attachment** (images/documents).  
-- Earn **points** for each report and unlock **badges** at milestones.  
-- View all submitted issues in a **dynamic table** with attachments.  
-- **Dashboard** with progress bar, motivational messages, and quick actions.  
-- **Toast notifications** for issue submission confirmation and badge achievements.  
-- Placeholder pages for **Events** and **Service Request Status** (marked as "Coming Soon").  
+
+* 📝 **Report service issues** with location, category, description, and file attachments (images/documents).
+* 🎮 **Gamification system** → earn points and unlock badges at milestones.
+* 📊 **Dashboard** with progress bar, motivational messages, and quick actions.
+* 📂 **Dynamic issues table** with file download support.
+* 🔔 **Toast notifications** for submissions and badge achievements.
+* 🚧 Placeholder pages for future features: **Events** & **Service Request Status**.
 
 ---
 
 ## 🛠️ Requirements
-- [.NET 8.0 SDK](https://dotnet.microsoft.com/download)  
-- Visual Studio 2022 or Visual Studio Code  
-- A modern web browser (Chrome, Edge, Firefox)  
+
+* [.NET 8.0 SDK](https://dotnet.microsoft.com/download)
+* Visual Studio 2022 / Visual Studio Code
+* A modern web browser (Chrome, Edge, Firefox)
 
 ---
 
-## ⚙️ Compile & Run
+## ⚙️ Getting Started
 
-1. **Clone or Extract the Project**
-   ```bash
-   git clone https://github.com/your-repo/MunicipalServicesApp.git
-   cd MunicipalServicesApp
-````
+### 1️⃣ Clone the Project
 
-2. **Restore Dependencies**
+```bash
+git clone https://github.com/your-repo/MunicipalServicesApp.git
+cd MunicipalServicesApp
+```
 
-   ```bash
-   dotnet restore
-   ```
+### 2️⃣ Restore Dependencies
 
-3. **Build the Project**
+```bash
+dotnet restore
+```
 
-   ```bash
-   dotnet build
-   ```
+### 3️⃣ Build the Project
 
-4. **Run the Application**
+```bash
+dotnet build
+```
 
-   ```bash
-   dotnet run
-   ```
+### 4️⃣ Run the Application
 
-5. Open your browser and navigate to:
+```bash
+dotnet run
+```
 
-   ```
-   https://localhost:5001
-   ```
+### 5️⃣ Open in Browser
 
-   or
-
-   ```
-   http://localhost:5000
-   ```
+* [https://localhost:5001](https://localhost:5001)
+* [http://localhost:5000](http://localhost:5000)
 
 ---
 
-## 📂 Folder Structure
+## 📂 Project Structure
 
 ```
 MunicipalServicesApp/
- ├─ Controllers/         
- │   ├─ HomeController.cs
- │   ├─ IssuesController.cs
- │   ├─ EventsController.cs (Coming Soon)
- │   └─ StatusController.cs (Coming Soon)
- │
- ├─ Models/              
- │   ├─ Issue.cs
- │   ├─ User.cs
- │   ├─ Badge.cs
- │   ├─ LinkedList classes (Issue, Badge, BadgeKey)
- │
- ├─ Services/            
- │   ├─ GamificationService.cs
- │   └─ UserService.cs
- │
- ├─ Views/               
- │   ├─ Home/Index.cshtml (Dashboard)
- │   ├─ Issues/Create.cshtml (Report Issue)
- │   ├─ Issues/Index.cshtml (View Issues)
- │   ├─ Events/Index.cshtml (Coming Soon)
- │   ├─ Status/Index.cshtml (Coming Soon)
- │   └─ Shared/_Layout.cshtml (Site Layout + Toasts)
- │
- ├─ wwwroot/             
- │   ├─ css/site.css
- │   └─ uploads/ (User uploaded files)
- │
- ├─ Program.cs           
- └─ MunicipalServicesApp.csproj
+├─ Controllers/
+│   ├─ HomeController.cs
+│   ├─ IssuesController.cs
+│   ├─ EventsController.cs       (Coming Soon)
+│   └─ StatusController.cs       (Coming Soon)
+│
+├─ Models/
+│   ├─ Issue.cs
+│   ├─ User.cs
+│   ├─ Badge.cs
+│   ├─ LinkedList classes (Issue, Badge, BadgeKey)
+│
+├─ Services/
+│   ├─ GamificationService.cs
+│   └─ UserService.cs
+│
+├─ Views/
+│   ├─ Home/Index.cshtml         (Dashboard)
+│   ├─ Issues/Create.cshtml      (Report Issue)
+│   ├─ Issues/Index.cshtml       (View Issues)
+│   ├─ Events/Index.cshtml       (Coming Soon)
+│   ├─ Status/Index.cshtml       (Coming Soon)
+│   └─ Shared/_Layout.cshtml     (Layout + Toasts)
+│
+├─ wwwroot/
+│   ├─ css/site.css
+│   └─ uploads/                  (User uploaded files)
+│
+├─ Program.cs
+└─ MunicipalServicesApp.csproj
 ```
 
 ---
 
-## 🧑‍💻 Usage
+## 🧑‍💻 Usage Guide
 
-1. Go to **Home Dashboard** (`/`)
+1. **Dashboard (`/`)**
 
-   * View your **points**, progress bar, and quick actions.
-   * See upcoming features (marked "Coming Soon").
+   * View **points**, progress bar, and quick actions.
+   * Preview upcoming features.
 
-2. Click **Report a New Issue**
+2. **Report a New Issue**
 
-   * Fill in details (location, category, description).
-   * Optionally **attach an image or document**.
-   * Submitted files are saved with your **reporter name included** in the filename.
+   * Enter location, category, and description.
+   * Optionally attach an image or document.
+   * Files are stored with your name included in the filename.
 
-3. Check **View All Issues**
+3. **View All Issues**
 
-   * Browse all reports.
-   * Open/download attached files.
+   * Browse all submitted reports.
+   * Open or download attachments.
 
-4. Look out for **toast notifications** confirming issue submission and badge achievements.
+4. **Gamification Feedback**
+
+   * Earn **5 points per issue**.
+   * Unlock badges at milestones.
+   * Receive toast notifications for achievements.
 
 ---
 
-## 📌 Notes
+## 📌 File Upload Notes
 
-* Uploaded files are stored in `/wwwroot/uploads` with filenames in the format:
+* Files are saved in `/wwwroot/uploads`.
+* Filename format:
 
   ```
   ReporterName_GUID_OriginalFileName
   ```
-
-  If no name is provided, the file is saved as:
+* If no reporter name →
 
   ```
   Anonymous_GUID_OriginalFileName
   ```
 
-* Placeholder features (`Events` and `Service Status`) currently display **"Feature Coming Soon"** banners.
-
 ---
 
-## 🏆 Gamification (Points & Badges)
+## 🏆 Gamification System
 
-* Each reported issue earns **5 points**.
-* Badges are awarded at key milestones:
-
-  * **First Report** → after your first submission (5 points).
-  * **Contributor** → after earning 10 points.
-  * **Community Guardian** → after earning 25 points.
-
-Badges appear as **toast pop-up notifications** when unlocked.
+| Milestone       | Badge                  | Requirement               |
+| --------------- | ---------------------- | ------------------------- |
+| 🥇 First Report | **First Report**       | Submit 1 issue (5 points) |
+| 🌟 Contributor  | **Contributor**        | Reach 10 points           |
+| 🛡️ Guardian    | **Community Guardian** | Reach 25 points           |
 
 ---
 
 ## 📷 Example Toast Notifications
 
 * ✅ *Issue submitted. You earned 5 points.*
-* 🏅 *New Badge(s): Contributor*
+* 🏅 *New Badge: Contributor!*
 
 ---
 
 ## 🔎 Research & Sources
 
-For research, I used **Google Scholar** and **SciSpace** to find peer-reviewed journal articles.
-I searched with keywords such as *“gamification in software development,”* *“user engagement strategies IT systems,”* and *“South Africa innovation service delivery.”*
-I selected the final sources because they were **recent, peer-reviewed, and directly relevant** to gamification and engagement in IT systems. Other sources were excluded if they were too general, outdated, or not peer-reviewed.
+For research, **Google Scholar** and **SciSpace** were used to find **peer-reviewed** and **relevant** articles on:
+
+* Gamification in software development
+* User engagement strategies in IT systems
+* South African innovation in service delivery
+
+Sources were selected for recency, relevance, and peer-review.
 
 ---
 
 ## 👨‍💻 Author
 
-Developed as part of a **Software Development Portfolio of Evidence (PoE)** for the **PROG7312 module**.
+Developed as part of the **Software Development Portfolio of Evidence (PoE)** for the **PROG7312 module**.
 
-```
+---
