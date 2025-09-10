@@ -1,8 +1,3 @@
----
-
-# 📘 README.md
-
-````markdown
 # Municipal Services App (Gamified Issue Reporting System)
 
 This project is a **.NET 8.0 ASP.NET Core MVC application** that allows citizens to report municipal service issues (e.g., potholes, sanitation, water outages) with **gamification features** such as points, badges, and progress tracking.  
