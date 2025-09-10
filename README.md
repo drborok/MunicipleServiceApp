@@ -1,5 +1,3 @@
----
-
 # 🏙️ Municipal Services App
 
 *A Gamified Issue Reporting System built with .NET 8.0 ASP.NET Core MVC*
