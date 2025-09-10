@@ -71,23 +71,23 @@ It demonstrates **user engagement strategies** through reporting, media attachme
 
 ```
 MunicipalServicesApp/
- ├─ Controllers/         # Handles routes and logic
+ ├─ Controllers/         
  │   ├─ HomeController.cs
  │   ├─ IssuesController.cs
  │   ├─ EventsController.cs (Coming Soon)
  │   └─ StatusController.cs (Coming Soon)
  │
- ├─ Models/              # Core data structures
+ ├─ Models/              
  │   ├─ Issue.cs
  │   ├─ User.cs
  │   ├─ Badge.cs
  │   ├─ LinkedList classes (Issue, Badge, BadgeKey)
  │
- ├─ Services/            # Business logic services
+ ├─ Services/            
  │   ├─ GamificationService.cs
  │   └─ UserService.cs
  │
- ├─ Views/               # Razor UI Pages
+ ├─ Views/               
  │   ├─ Home/Index.cshtml (Dashboard)
  │   ├─ Issues/Create.cshtml (Report Issue)
  │   ├─ Issues/Index.cshtml (View Issues)
@@ -95,11 +95,11 @@ MunicipalServicesApp/
  │   ├─ Status/Index.cshtml (Coming Soon)
  │   └─ Shared/_Layout.cshtml (Site Layout + Toasts)
  │
- ├─ wwwroot/             # Static files
+ ├─ wwwroot/             
  │   ├─ css/site.css
  │   └─ uploads/ (User uploaded files)
  │
- ├─ Program.cs           # App startup
+ ├─ Program.cs           
  └─ MunicipalServicesApp.csproj
 ```
 
