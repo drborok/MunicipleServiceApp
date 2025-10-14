@@ -1,8 +1,74 @@
-﻿@{
-    ViewData["Title"] = "Local Events and Announcements";
+﻿@model List<MunicipalServicesApp.Models.Event>
+@{
+    ViewData["Title"] = "Local Events & Announcements";
 }
 
-<h2>@ViewData["Title"]</h2>
-<p class="coming-soon">🚧 This feature is coming soon. Stay tuned! 🚧</p>
+<div class="events-container fade-in">
+    <h2 class="page-title">📅 Local Events & Announcements</h2>
 
-<a class="btn" href="/">Back to Main Menu</a>
+    <div class="filter-bar shadow-sm">
+        <form method="get" class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label for="category">Category</label>
+                <select name="category" class="form-select">
+                    <option value="">All</option>
+                    @foreach (var cat in ViewBag.Categories)
+                    {
+                        <option value="@cat">@cat</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="searchDate">Date</label>
+                <input type="date" name="searchDate" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label for="sortBy">Sort By</label>
+                <select name="sortBy" class="form-select">
+                    <option value="date">Date</option>
+                    <option value="name">Name</option>
+                    <option value="category">Category</option>
+                </select>
+            </div>
+            <div class="col-md-2 text-end">
+                <button type="submit" class="btn btn-success w-100">Search</button>
+            </div>
+        </form>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info mt-3">No events found matching your criteria.</div>
+    }
+    else
+    {
+        <table class="table table-hover align-middle shadow-sm mt-3">
+            <thead class="table-primary">
+                <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var e in Model)
+                {
+                    <tr>
+                        <td>@e.Title</td>
+                        <td>@e.Category</td>
+                        <td>@e.Date.ToShortDateString()</td>
+                        <td>@e.Description</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    @if (ViewBag.Recommendation != null)
+    {
+        <div class="alert alert-warning mt-3">
+            <strong>💡 Recommendation:</strong> @ViewBag.Recommendation
+        </div>
+    }
+</div>

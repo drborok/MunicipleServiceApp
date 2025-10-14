@@ -1,49 +1,74 @@
 ﻿@{
+    ViewData["Title"] = "Home";
     var user = ViewBag.User as MunicipalServicesApp.Models.User;
     var totalPoints = ViewBag.TotalPoints as int? ?? 0;
     var nextThreshold = ViewBag.NextThreshold as int? ?? 0;
 }
 
-<div class="container">
-    <h2 class="dashboard-title">Welcome back, @user.Name 👋</h2>
+<div class="main-dashboard">
+    <div class="dashboard-container fade-in">
 
-    <div class="dashboard">
-
-        <!-- Points & Progress -->
-        <div class="card highlight">
-            <h3>Your Progress</h3>
-            <p><strong>Total Points:</strong> @totalPoints</p>
-
-            @if (nextThreshold > totalPoints)
-            {
-                var progress = (double)totalPoints / nextThreshold * 100;
-                <div class="progress-wrap">
-                    <div class="progress" style="width:@progress%"></div>
+        <!-- HERO CARD -->
+        <div class="hero-card animate-gradient">
+            <div class="hero-content">
+                <div>
+                    <h1 class="hero-title">Welcome back, @(user?.Name ?? "Citizen") 👋</h1>
+                    <p class="hero-subtitle">
+                        Together, we’re building a cleaner, safer, and smarter community.
+                        Use this app to <strong>report issues</strong>, <strong>stay updated</strong> on local events, and <strong>earn rewards</strong> for making our city shine!
+                    </p>
                 </div>
-                <p class="encourage">🎯 Only @(nextThreshold - totalPoints) points to your next badge!</p>
-            }
-            else
-            {
-                <p class="encourage">💪 You have achieved all current badges! Keep reporting!</p>
-            }
+                <img src="~/images/city_illustration.jpg" alt="City" class="hero-illustration" />
+            </div>
         </div>
 
-        <!-- Quick Actions -->
-        <div class="card actions">
-            <h3>Quick Actions</h3>
-            <p>Submit and track service requests easily:</p>
-            <a class="btn btn-success" href="/Issues/Create">➕ Report a New Issue</a>
-            <a class="btn btn-secondary" href="/Issues">📋 View All Issues</a>
+        <!-- DASHBOARD CARDS -->
+        <div class="cards-grid">
+            <!-- Progress -->
+            <div class="card dashboard-card">
+                <h3>Your Progress</h3>
+                <p><strong>Total Points:</strong> @totalPoints</p>
+                @if (nextThreshold > totalPoints)
+                {
+                    var progress = Math.Min(100, (double)totalPoints / nextThreshold * 100);
+                    <div class="progress-wrap">
+                        <div class="progress" style="width:@progress%"></div>
+                    </div>
+                    <p class="text-success">🎯 Only @(nextThreshold - totalPoints) points to your next badge!</p>
+                }
+                else
+                {
+                    <p class="text-success">🏅 You’ve unlocked all current badges — keep it up!</p>
+                }
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card dashboard-card">
+                <h3>Quick Actions</h3>
+                <p>Submit and track service requests easily:</p>
+                <a class="btn btn-primary w-100 mb-2" href="/Issues/Create">➕ Report a New Issue</a>
+                <a class="btn btn-success w-100" href="/Issues">📋 View All Issues</a>
+            </div>
+
+            <!-- Local Events -->
+            <div class="card dashboard-card">
+                <h3>Local Events & Announcements</h3>
+                <p>Stay informed with upcoming events and news:</p>
+                <a class="btn btn-secondary w-100" href="/Events">📅 View Community Events</a>
+            </div>
+
+            <!-- Coming Soon -->
+            <div class="card dashboard-card">
+                <h3>Upcoming Features</h3>
+                <ul>
+                    <li>📊 Service Request Status <span class="soon">Coming Soon</span></li>
+                    <li>🏆 Community Leaderboard <span class="soon">Coming Soon</span></li>
+                </ul>
+            </div>
         </div>
 
-        <!-- Upcoming Features -->
-        <div class="card coming-soon-card">
-            <h3>Upcoming Features</h3>
-            <ul>
-                <li>📅 Local Events & Announcements <span class="soon">Coming Soon</span></li>
-                <li>📊 Service Request Status <span class="soon">Coming Soon</span></li>
-            </ul>
+        <div class="footer-note">
+            <small>Thank you for helping us improve our city 💙</small>
         </div>
-
     </div>
 </div>

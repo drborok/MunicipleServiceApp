@@ -1,0 +1,26 @@
+﻿@model List<MunicipalServicesApp.Models.Event>
+<h2>🔎 Search Results for "@ViewBag.Category"</h2>
+
+@if (!Model.Any())
+{
+    <p>No events found for this category.</p>
+}
+else
+{
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Date</th>
+            <th>Description</th>
+        </tr>
+        @foreach (var e in Model)
+        {
+            <tr>
+                <td>@e.Title</td>
+                <td>@e.Date.ToShortDateString()</td>
+                <td>@e.Description</td>
+            </tr>
+        }
+    </table>
+}
+<a class="btn" href="/Events">Back to Events</a>
