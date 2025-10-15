@@ -2,26 +2,28 @@
 
 *A Gamified Issue Reporting System built with .NET 8.0 ASP.NET Core MVC*
 
-The **Municipal Services App** enables citizens to report municipal service issues (e.g., potholes, sanitation, water outages) while keeping them engaged through **gamification features** such as points, badges, and motivational progress tracking.
+The **Municipal Services App** empowers citizens to report municipal issues such as potholes, sanitation concerns, and power or water outages.
+It integrates **gamification**, **community updates**, and **recommendations** to encourage consistent participation and civic engagement.
 
 ---
 
 ## 🚀 Features
 
-* 📝 **Report service issues** with location, category, description, and file attachments (images/documents).
-* 🎮 **Gamification system** → earn points and unlock badges at milestones.
-* 📊 **Dashboard** with progress bar, motivational messages, and quick actions.
-* 📂 **Dynamic issues table** with file download support.
-* 🔔 **Toast notifications** for submissions and badge achievements.
-* 🚧 Placeholder pages for future features: **Events** & **Service Request Status**.
+* 📝 **Report service issues** with category, description, and optional image/document uploads.
+* 🎮 **Gamification system** — earn points and unlock badges at milestones.
+* 📊 **Dashboard** with progress tracking, motivational messages, and quick actions.
+* 🔔 **Toast notifications** for successful submissions and badge achievements.
+* 📅 **Local Events & Announcements** — view, filter, and sort upcoming municipal activities.
+* 💡 **Recommendation system** suggesting relevant community events.
+* 🚧 Placeholder for **Service Request Status** and **Community Leaderboard** (coming soon).
 
 ---
 
 ## 🛠️ Requirements
 
 * [.NET 8.0 SDK](https://dotnet.microsoft.com/download)
-* Visual Studio 2022 / Visual Studio Code
-* A modern web browser (Chrome, Edge, Firefox)
+* Visual Studio 2022 or VS Code
+* A modern browser (Chrome, Edge, Firefox)
 
 ---
 
@@ -66,30 +68,32 @@ MunicipalServicesApp/
 ├─ Controllers/
 │   ├─ HomeController.cs
 │   ├─ IssuesController.cs
-│   ├─ EventsController.cs       (Coming Soon)
-│   └─ StatusController.cs       (Coming Soon)
+│   ├─ EventsController.cs       → Local events listing, filtering & recommendations
+│   └─ StatusController.cs       → Placeholder (Coming Soon)
 │
 ├─ Models/
 │   ├─ Issue.cs
 │   ├─ User.cs
 │   ├─ Badge.cs
-│   ├─ LinkedList classes (Issue, Badge, BadgeKey)
+│   ├─ Event.cs
+│   └─ LinkedList classes (IssueNode, BadgeNode, BadgeKey)
 │
 ├─ Services/
-│   ├─ GamificationService.cs
-│   └─ UserService.cs
+│   ├─ GamificationService.cs    → Handles points, badges, and progress
+│   └─ UserService.cs            → Mock user data and tracking
 │
 ├─ Views/
-│   ├─ Home/Index.cshtml         (Dashboard)
-│   ├─ Issues/Create.cshtml      (Report Issue)
-│   ├─ Issues/Index.cshtml       (View Issues)
-│   ├─ Events/Index.cshtml       (Coming Soon)
-│   ├─ Status/Index.cshtml       (Coming Soon)
-│   └─ Shared/_Layout.cshtml     (Layout + Toasts)
+│   ├─ Home/Index.cshtml         → Dashboard & progress view
+│   ├─ Issues/Create.cshtml      → Report new issue
+│   ├─ Issues/Index.cshtml       → View all reported issues
+│   ├─ Events/Index.cshtml       → Local events & announcements
+│   ├─ Status/Index.cshtml       → Coming soon
+│   └─ Shared/_Layout.cshtml     → Navbar, footer, global styling
 │
 ├─ wwwroot/
-│   ├─ css/site.css
-│   └─ uploads/                  (User uploaded files)
+│   ├─ css/site.css              → Global visual theme
+│   ├─ images/                   → Branding & illustration assets
+│   └─ uploads/                  → User-uploaded files
 │
 ├─ Program.cs
 └─ MunicipalServicesApp.csproj
@@ -97,49 +101,26 @@ MunicipalServicesApp/
 
 ---
 
-## 🧑‍💻 Usage Guide
+## 🧭 Usage Guide
 
-1. **Dashboard (`/`)**
+### 🏠 Home Dashboard
 
-   * View **points**, progress bar, and quick actions.
-   * Preview upcoming features.
+* View points, badges, and progress toward your next milestone.
+* Access **quick actions** to report or view issues.
+* Stay informed with community events and “Coming Soon” features.
 
-2. **Report a New Issue**
+### 🧾 Report a New Issue
 
-   * Enter location, category, and description.
-   * Optionally attach an image or document.
-   * Files are stored with your name included in the filename.
+* Fill in location, category, and description.
+* Optionally attach an image or document (.png, .jpg, .pdf etc.).
+* Toast notification confirms success and adds 5 points.
 
-3. **View All Issues**
+### 🗂️ View All Issues
 
-   * Browse all submitted reports.
-   * Open or download attachments.
+* Browse submitted issues with attachments and descriptions.
+* Downloads available directly from the table.
 
-4. **Gamification Feedback**
-
-   * Earn **5 points per issue**.
-   * Unlock badges at milestones.
-   * Receive toast notifications for achievements.
-
----
-
-## 📌 File Upload Notes
-
-* Files are saved in `/wwwroot/uploads`.
-* Filename format:
-
-  ```
-  ReporterName_GUID_OriginalFileName
-  ```
-* If no reporter name →
-
-  ```
-  Anonymous_GUID_OriginalFileName
-  ```
-
----
-
-## 🏆 Gamification System
+### 🏅 Gamification System
 
 | Milestone       | Badge                  | Requirement               |
 | --------------- | ---------------------- | ------------------------- |
@@ -147,29 +128,58 @@ MunicipalServicesApp/
 | 🌟 Contributor  | **Contributor**        | Reach 10 points           |
 | 🛡️ Guardian    | **Community Guardian** | Reach 25 points           |
 
+Toast notifications appear when badges are unlocked.
+
+### 📅 Local Events & Announcements
+
+* Filter events by category and date.
+* Sort by name or date.
+* View helpful recommendations based on community activity.
+* Designed to keep citizens informed and engaged in local initiatives.
+
+---
+
+## 📦 File Upload Notes
+
+All uploaded files are stored under `/wwwroot/uploads`
+**Filename pattern:**
+
+```
+ReporterName_GUID_OriginalFileName
+```
+
+If no reporter name is provided:
+
+```
+Anonymous_GUID_OriginalFileName
+```
+
 ---
 
 ## 📷 Example Toast Notifications
 
-* ✅ *Issue submitted. You earned 5 points.*
-* 🏅 *New Badge: Contributor!*
+| Type      | Message                                               |
+| --------- | ----------------------------------------------------- |
+| ✅ Success | *Your issue has been submitted. You earned 5 points!* |
+| 🏅 Badge  | *New Badge Unlocked: Contributor!*                    |
+| 🔔 Events | *New local event added in your community.*            |
 
 ---
 
 ## 🔎 Research & Sources
 
-For research, **Google Scholar** and **SciSpace** were used to find **peer-reviewed** and **relevant** articles on:
+Research was conducted using **Google Scholar** and **SciSpace** to find peer-reviewed articles on:
 
-* Gamification in software development
-* User engagement strategies in IT systems
-* South African innovation in service delivery
+* Gamification in software design
+* Community participation and user engagement
+* Digital innovation in South African municipal services
 
-Sources were selected for recency, relevance, and peer-review.
+These sources were chosen for their academic reliability, recency, and direct relevance to user motivation and digital governance.
 
 ---
 
 ## 👨‍💻 Author
 
-Developed as part of the **Software Development Portfolio of Evidence (PoE)** for the **PROG7312 module**.
+Developed as part of the **Software Development Portfolio of Evidence (PoE)**
+for the **PROG7312 module**, focusing on data structures, UI enhancement, and citizen engagement through gamified interaction.
 
----
