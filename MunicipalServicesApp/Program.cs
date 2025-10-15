@@ -9,6 +9,7 @@ namespace MunicipalServicesApp
         {
             var builder = WebApplication.CreateBuilder(args);
             builder.Services.AddControllersWithViews();
+            builder.Services.AddHttpContextAccessor();
 
             builder.Services.AddSingleton<IssueLinkedList>();
             builder.Services.AddSingleton<GamificationService>();
