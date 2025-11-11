@@ -1,0 +1,68 @@
+﻿@model MunicipalServicesApp.Models.Event
+@{
+    ViewData["Title"] = "Event Details";
+}
+
+<style>
+    .details-card {
+        border-radius: 1rem;
+        background: #ffffff;
+        border: none;
+        transition: 0.3s ease;
+    }
+
+        .details-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+        }
+
+    .fw-bold {
+        color: #1d3557;
+    }
+
+    .badge {
+        font-size: 0.9rem;
+        padding: 0.6em 0.9em;
+        border-radius: 50px;
+    }
+
+    .btn-outline-secondary {
+        border-radius: 50px;
+        transition: all 0.3s;
+    }
+
+        .btn-outline-secondary:hover {
+            background-color: #f1f3f5;
+        }
+
+    .fade-in {
+        animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="container mt-5 fade-in">
+    <div class="card shadow details-card p-5">
+        <div class="card-body">
+            <h2 class="fw-bold mb-3">@Model.Title</h2>
+            <span class="badge bg-info text-dark mb-3">@Model.Category</span>
+            <p class="text-muted mb-4"><strong>Date:</strong> @Model.Date.ToString("f")</p>
+            <p class="fs-5 text-secondary lh-lg">@Model.Description</p>
+
+            <div class="text-end mt-5">
+                <a href="/Events" class="btn btn-outline-secondary">← Back to Events</a>
+            </div>
+        </div>
+    </div>
+</div>

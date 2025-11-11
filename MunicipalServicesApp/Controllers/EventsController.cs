@@ -67,5 +67,18 @@ namespace MunicipalServicesApp.Controllers
 
             return View(events);
         }
+
+            [HttpGet]
+            public IActionResult Details(int id)
+            {
+                var ev = DataStore.EventQueue.FirstOrDefault(e => e.Id == id);
+
+                if (ev == null)
+                    return NotFound(); // or return RedirectToAction("Index");
+
+                return View(ev);
+            }
+
+        }
     }
-}
+

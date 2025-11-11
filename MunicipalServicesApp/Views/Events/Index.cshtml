@@ -14,18 +14,95 @@
     var categories = ViewBag.Categories as IEnumerable<string> ?? Enumerable.Empty<string>();
 }
 
-<div class="container my-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
+<style>
+    /* === General Aesthetic Enhancements === */
+    body {
+        background: linear-gradient(to bottom right, #f8fafc, #eef3f9);
+    }
+
+    h2, h4 {
+        font-weight: 700;
+        color: #1d3557;
+    }
+
+    .dashboard-card {
+        border: none;
+        border-radius: 1rem;
+        background: #ffffff;
+        transition: all 0.3s ease;
+    }
+
+        .dashboard-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+        }
+
+    .card-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #1d3557;
+    }
+
+    .card-text {
+        font-size: 0.95rem;
+        color: #5c6b73;
+    }
+
+    .badge {
+        font-size: 0.8rem;
+        padding: 0.5em 0.75em;
+        border-radius: 50px;
+    }
+
+    .btn-primary {
+        background-color: #1d3557;
+        border-color: #1d3557;
+        transition: all 0.3s ease;
+    }
+
+        .btn-primary:hover {
+            background-color: #457b9d;
+            border-color: #457b9d;
+        }
+
+    .fade-in {
+        animation: fadeIn 0.7s ease-in-out;
+    }
+
+    @@keyframes fadeIn {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+
+    /* Recommendation Section */
+    section h4 {
+        color: #2a9d8f;
+        font-weight: 700;
+    }
+</style>
+
+<div class="container my-5 fade-in">
+    <div class="d-flex justify-content-between align-items-center mb-4">
         <h2 class="mb-0">📅 Local Events & Announcements</h2>
-        <a class="btn btn-outline-secondary" href="/">← Back to Dashboard</a>
+        <a class="btn btn-outline-secondary shadow-sm" href="/">← Back to Dashboard</a>
     </div>
 
-    <!-- Filtering and Sorting Card -->
-    <div class="card mb-4 dashboard-card shadow-sm">
+    <!-- Filtering and Sorting -->
+    <div class="card mb-5 dashboard-card shadow-sm">
         <div class="card-body">
             <form method="get" class="row g-3 align-items-end">
                 <div class="col-md-4">
-                    <label for="category" class="form-label">Category</label>
+                    <label for="category" class="form-label fw-semibold">Category</label>
                     <select class="form-select" name="category" id="category">
                         <option value="">All Categories</option>
                         @foreach (var cat in categories)
@@ -37,12 +114,12 @@
                 </div>
 
                 <div class="col-md-3">
-                    <label for="searchDate" class="form-label">Date</label>
+                    <label for="searchDate" class="form-label fw-semibold">Date</label>
                     <input type="date" class="form-control" name="searchDate" id="searchDate" value="@currentDate" />
                 </div>
 
                 <div class="col-md-3">
-                    <label for="sortBy" class="form-label">Sort By</label>
+                    <label for="sortBy" class="form-label fw-semibold">Sort By</label>
                     <select class="form-select" name="sortBy" id="sortBy">
                         @{
                             var sortOptions = new Dictionary<string, string>
@@ -52,7 +129,6 @@
                                                 { "category", "Category" }
                                                 };
                         }
-
                         @foreach (var option in sortOptions)
                         {
                             var selected = option.Key == currentSort ? "selected" : "";
@@ -62,7 +138,7 @@
                 </div>
 
                 <div class="col-md-2 d-grid">
-                    <button type="submit" class="btn btn-primary">🔍 Search</button>
+                    <button type="submit" class="btn btn-primary shadow-sm">🔍 Search</button>
                 </div>
             </form>
         </div>
@@ -74,15 +150,15 @@
         {
             foreach (var ev in Model)
             {
-                <div class="col">
-                    <article class="card h-100 shadow-sm">
+                <div class="col fade-in">
+                    <article class="card h-100 shadow-sm border-0 rounded-4">
                         <div class="card-body d-flex flex-column">
                             <div class="d-flex justify-content-between align-items-start mb-2">
                                 <h5 class="card-title mb-0">@ev.Title</h5>
                                 <span class="badge bg-light text-dark">@ev.Category</span>
                             </div>
 
-                            <p class="card-text text-muted mb-2">
+                            <p class="card-text mb-3">
                                 @(
                                                         ev.Description?.Length > 140
                                                         ? ev.Description.Substring(0, 137) + "…"
@@ -92,6 +168,7 @@
 
                             <div class="mt-auto d-flex justify-content-between align-items-center">
                                 <small class="text-muted"><strong>Date:</strong> @ev.Date.ToString("dd MMM yyyy")</small>
+                                <a href="/Events/Details/@ev.Id" class="btn btn-sm btn-outline-primary">View Details</a>
                             </div>
                         </div>
                     </article>
@@ -101,8 +178,8 @@
         else
         {
             <div class="col-12">
-                <div class="card p-4 text-center">
-                    <p class="mb-0 text-muted">No events found for your search. Try another filter or check back later.</p>
+                <div class="card p-4 text-center shadow-sm border-0 rounded-3">
+                    <p class="mb-0 text-muted">No events found. Try adjusting filters or check back later.</p>
                 </div>
             </div>
         }
@@ -111,7 +188,7 @@
     <!-- Recommendations -->
     @if (recommendations != null && recommendations.Any())
     {
-        <section class="mt-5">
+        <section class="mt-5 fade-in">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h4 class="text-success mb-0">@message</h4>
                 <small class="text-muted">Based on your recent interests</small>
@@ -121,13 +198,13 @@
                 @foreach (var rec in recommendations)
                 {
                     <div class="col">
-                        <div class="card border-success h-100 shadow-sm">
+                        <div class="card border-success h-100 shadow-sm rounded-4">
                             <div class="card-body d-flex flex-column">
                                 <div class="d-flex justify-content-between">
                                     <h5 class="card-title mb-1">@rec.Title</h5>
                                     <span class="badge bg-success">@rec.Category</span>
                                 </div>
-                                <p class="card-text text-muted mb-2">
+                                <p class="card-text mb-2">
                                     @(
                                                                 rec.Description?.Length > 120
                                                                 ? rec.Description.Substring(0, 117) + "…"
@@ -136,6 +213,7 @@
                             </p>
                             <div class="mt-auto d-flex justify-content-between align-items-center">
                                 <small class="text-muted">@rec.Date.ToString("dd MMM yyyy")</small>
+                                <a href="/Events/Details/@rec.Id" class="btn btn-sm btn-outline-success">View</a>
                             </div>
                         </div>
                     </div>
